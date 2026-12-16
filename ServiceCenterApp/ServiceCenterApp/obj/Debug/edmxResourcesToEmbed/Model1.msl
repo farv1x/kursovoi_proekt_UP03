@@ -1,0 +1,148 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+  <EntityContainerMapping StorageEntityContainer="Хранилище user42_dbModelContainer" CdmEntityContainer="user42_dbEntities">
+    <EntitySetMapping Name="Service_Devices">
+      <EntityTypeMapping TypeName="user42_dbModel.Service_Devices">
+        <MappingFragment StoreEntitySet="Service_Devices">
+          <ScalarProperty Name="DevicesID" ColumnName="DevicesID" />
+          <ScalarProperty Name="Brand" ColumnName="Brand" />
+          <ScalarProperty Name="Model" ColumnName="Model" />
+          <ScalarProperty Name="SerialNumber" ColumnName="SerialNumber" />
+          <ScalarProperty Name="ManufacturerID" ColumnName="ManufacturerID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Service_Manufacturers">
+      <EntityTypeMapping TypeName="user42_dbModel.Service_Manufacturers">
+        <MappingFragment StoreEntitySet="Service_Manufacturers">
+          <ScalarProperty Name="ManufacturerID" ColumnName="ManufacturerID" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Service_OrderParts">
+      <EntityTypeMapping TypeName="user42_dbModel.Service_OrderParts">
+        <MappingFragment StoreEntitySet="Service_OrderParts">
+          <ScalarProperty Name="OrderPartID" ColumnName="OrderPartID" />
+          <ScalarProperty Name="OrderID" ColumnName="OrderID" />
+          <ScalarProperty Name="PartID" ColumnName="PartID" />
+          <ScalarProperty Name="Quantity" ColumnName="Quantity" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Service_Orders">
+      <EntityTypeMapping TypeName="user42_dbModel.Service_Orders">
+        <MappingFragment StoreEntitySet="Service_Orders">
+          <ScalarProperty Name="OrderID" ColumnName="OrderID" />
+          <ScalarProperty Name="ClientID" ColumnName="ClientID" />
+          <ScalarProperty Name="DeviceID" ColumnName="DeviceID" />
+          <ScalarProperty Name="MasterID" ColumnName="MasterID" />
+          <ScalarProperty Name="Status" ColumnName="Status" />
+          <ScalarProperty Name="Description" ColumnName="Description" />
+          <ScalarProperty Name="OrderDate" ColumnName="OrderDate" />
+          <ScalarProperty Name="Deadline" ColumnName="Deadline" />
+          <ScalarProperty Name="InspectionCost" ColumnName="InspectionCost" />
+          <ScalarProperty Name="TotalCost" ColumnName="TotalCost" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Service_Parts">
+      <EntityTypeMapping TypeName="user42_dbModel.Service_Parts">
+        <MappingFragment StoreEntitySet="Service_Parts">
+          <ScalarProperty Name="PartID" ColumnName="PartID" />
+          <ScalarProperty Name="PartName" ColumnName="PartName" />
+          <ScalarProperty Name="DeviceModel" ColumnName="DeviceModel" />
+          <ScalarProperty Name="Quantity" ColumnName="Quantity" />
+          <ScalarProperty Name="MinQuantity" ColumnName="MinQuantity" />
+          <ScalarProperty Name="Price" ColumnName="Price" />
+          <ScalarProperty Name="ManufacturerID" ColumnName="ManufacturerID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Service_PrimaryInspections">
+      <EntityTypeMapping TypeName="user42_dbModel.Service_PrimaryInspections">
+        <MappingFragment StoreEntitySet="Service_PrimaryInspections">
+          <ScalarProperty Name="PrimaryInspectionID" ColumnName="PrimaryInspectionID" />
+          <ScalarProperty Name="OrderID" ColumnName="OrderID" />
+          <ScalarProperty Name="Scratches" ColumnName="Scratches" />
+          <ScalarProperty Name="ClientProblem" ColumnName="ClientProblem" />
+          <ScalarProperty Name="InspectionDate" ColumnName="InspectionDate" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Service_Purchases">
+      <EntityTypeMapping TypeName="user42_dbModel.Service_Purchases">
+        <MappingFragment StoreEntitySet="Service_Purchases">
+          <ScalarProperty Name="PurchaseID" ColumnName="PurchaseID" />
+          <ScalarProperty Name="PartID" ColumnName="PartID" />
+          <ScalarProperty Name="Quantity" ColumnName="Quantity" />
+          <ScalarProperty Name="PurchaseDate" ColumnName="PurchaseDate" />
+          <ScalarProperty Name="Supplier" ColumnName="Supplier" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Service_Roles">
+      <EntityTypeMapping TypeName="user42_dbModel.Service_Roles">
+        <MappingFragment StoreEntitySet="Service_Roles">
+          <ScalarProperty Name="RoleID" ColumnName="RoleID" />
+          <ScalarProperty Name="RoleName" ColumnName="RoleName" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Service_SecondaryInspections">
+      <EntityTypeMapping TypeName="user42_dbModel.Service_SecondaryInspections">
+        <MappingFragment StoreEntitySet="Service_SecondaryInspections">
+          <ScalarProperty Name="SecondaryInspectionID" ColumnName="SecondaryInspectionID" />
+          <ScalarProperty Name="OrderID" ColumnName="OrderID" />
+          <ScalarProperty Name="EngineerID" ColumnName="EngineerID" />
+          <ScalarProperty Name="FoundDefects" ColumnName="FoundDefects" />
+          <ScalarProperty Name="RequiredParts" ColumnName="RequiredParts" />
+          <ScalarProperty Name="Conclusion" ColumnName="Conclusion" />
+          <ScalarProperty Name="InspectionDate" ColumnName="InspectionDate" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Service_Services">
+      <EntityTypeMapping TypeName="user42_dbModel.Service_Services">
+        <MappingFragment StoreEntitySet="Service_Services">
+          <ScalarProperty Name="ServiceID" ColumnName="ServiceID" />
+          <ScalarProperty Name="ServiceName" ColumnName="ServiceName" />
+          <ScalarProperty Name="Price" ColumnName="Price" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Service_Specializations">
+      <EntityTypeMapping TypeName="user42_dbModel.Service_Specializations">
+        <MappingFragment StoreEntitySet="Service_Specializations">
+          <ScalarProperty Name="SpecializationID" ColumnName="SpecializationID" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Service_Users">
+      <EntityTypeMapping TypeName="user42_dbModel.Service_Users">
+        <MappingFragment StoreEntitySet="Service_Users">
+          <ScalarProperty Name="UserID" ColumnName="UserID" />
+          <ScalarProperty Name="FirstName" ColumnName="FirstName" />
+          <ScalarProperty Name="LastName" ColumnName="LastName" />
+          <ScalarProperty Name="Phone" ColumnName="Phone" />
+          <ScalarProperty Name="Email" ColumnName="Email" />
+          <ScalarProperty Name="Password" ColumnName="Password" />
+          <ScalarProperty Name="RoleID" ColumnName="RoleID" />
+          <ScalarProperty Name="SpecializationID" ColumnName="SpecializationID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Service_WorkSchedules">
+      <EntityTypeMapping TypeName="user42_dbModel.Service_WorkSchedules">
+        <MappingFragment StoreEntitySet="Service_WorkSchedules">
+          <ScalarProperty Name="ScheduleID" ColumnName="ScheduleID" />
+          <ScalarProperty Name="EngineerID" ColumnName="EngineerID" />
+          <ScalarProperty Name="WorkDate" ColumnName="WorkDate" />
+          <ScalarProperty Name="ShiftStart" ColumnName="ShiftStart" />
+          <ScalarProperty Name="ShiftEnd" ColumnName="ShiftEnd" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+  </EntityContainerMapping>
+</Mapping>

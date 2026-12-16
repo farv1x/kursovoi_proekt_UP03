@@ -1,0 +1,28 @@
+﻿<Window x:Class="ServiceCenterApp.IssuePartWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Выдача комплектующего (Склад)"
+        Height="420" Width="460"
+        Background="{StaticResource BgDark}"
+        WindowStartupLocation="CenterScreen">
+    <Grid Margin="24">
+        <StackPanel>
+            <TextBlock Text="Выдача комплектующего"
+                       Foreground="{StaticResource Accent}"
+                       FontSize="22" FontWeight="Bold"
+                       Margin="0,0,0,12"/>
+
+            <TextBlock Text="Заказ" Foreground="{StaticResource TextLight}"/>
+            <ComboBox x:Name="cmbOrder" DisplayMemberPath="OrderID" Margin="0,4"/>
+
+            <TextBlock Text="Комплектующее" Foreground="{StaticResource TextLight}" Margin="0,10,0,0"/>
+            <ComboBox x:Name="cmbPart" DisplayMemberPath="PartName" Margin="0,4"/>
+
+            <TextBlock Text="Количество" Foreground="{StaticResource TextLight}" Margin="0,10,0,0"/>
+            <TextBox x:Name="txtQty" Text="1"/>
+
+            <Button Content="Выдать и списать" Margin="0,20,0,0" Click="BtnIssue_Click"/>
+            <TextBlock x:Name="lblMsg" Foreground="#F87171" HorizontalAlignment="Center" Margin="0,8,0,0"/>
+        </StackPanel>
+    </Grid>
+</Window>

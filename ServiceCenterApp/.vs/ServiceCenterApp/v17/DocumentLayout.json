@@ -1,0 +1,229 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\Desktop\\st\\\u0423\u041F03\\new_kursovoi\\ServiceCenterApp\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{054D7825-CEB4-40D5-9E21-9E0A1444740F}|ServiceCenterApp\\ServiceCenterApp.csproj|D:\\Desktop\\st\\\u0423\u041F03\\new_kursovoi\\ServiceCenterApp\\servicecenterapp\\dashboardwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{054D7825-CEB4-40D5-9E21-9E0A1444740F}|ServiceCenterApp\\ServiceCenterApp.csproj|solutionrelative:servicecenterapp\\dashboardwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{054D7825-CEB4-40D5-9E21-9E0A1444740F}|ServiceCenterApp\\ServiceCenterApp.csproj|D:\\Desktop\\st\\\u0423\u041F03\\new_kursovoi\\ServiceCenterApp\\servicecenterapp\\dashboardwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{054D7825-CEB4-40D5-9E21-9E0A1444740F}|ServiceCenterApp\\ServiceCenterApp.csproj|solutionrelative:servicecenterapp\\dashboardwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{054D7825-CEB4-40D5-9E21-9E0A1444740F}|ServiceCenterApp\\ServiceCenterApp.csproj|d:\\desktop\\st\\\u0443\u043F03\\new_kursovoi\\servicecenterapp\\servicecenterapp\\addpartwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{054D7825-CEB4-40D5-9E21-9E0A1444740F}|ServiceCenterApp\\ServiceCenterApp.csproj|solutionrelative:servicecenterapp\\addpartwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{054D7825-CEB4-40D5-9E21-9E0A1444740F}|ServiceCenterApp\\ServiceCenterApp.csproj|d:\\desktop\\st\\\u0443\u043F03\\new_kursovoi\\servicecenterapp\\servicecenterapp\\addpartwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{054D7825-CEB4-40D5-9E21-9E0A1444740F}|ServiceCenterApp\\ServiceCenterApp.csproj|solutionrelative:servicecenterapp\\addpartwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{054D7825-CEB4-40D5-9E21-9E0A1444740F}|ServiceCenterApp\\ServiceCenterApp.csproj|d:\\desktop\\st\\\u0443\u043F03\\new_kursovoi\\servicecenterapp\\servicecenterapp\\createorderwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{054D7825-CEB4-40D5-9E21-9E0A1444740F}|ServiceCenterApp\\ServiceCenterApp.csproj|solutionrelative:servicecenterapp\\createorderwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{054D7825-CEB4-40D5-9E21-9E0A1444740F}|ServiceCenterApp\\ServiceCenterApp.csproj|D:\\Desktop\\st\\\u0423\u041F03\\new_kursovoi\\ServiceCenterApp\\servicecenterapp\\createorderwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{054D7825-CEB4-40D5-9E21-9E0A1444740F}|ServiceCenterApp\\ServiceCenterApp.csproj|solutionrelative:servicecenterapp\\createorderwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{054D7825-CEB4-40D5-9E21-9E0A1444740F}|ServiceCenterApp\\ServiceCenterApp.csproj|d:\\desktop\\st\\\u0443\u043F03\\new_kursovoi\\servicecenterapp\\servicecenterapp\\mainwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{054D7825-CEB4-40D5-9E21-9E0A1444740F}|ServiceCenterApp\\ServiceCenterApp.csproj|solutionrelative:servicecenterapp\\mainwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{054D7825-CEB4-40D5-9E21-9E0A1444740F}|ServiceCenterApp\\ServiceCenterApp.csproj|D:\\Desktop\\st\\\u0423\u041F03\\new_kursovoi\\ServiceCenterApp\\servicecenterapp\\app.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{054D7825-CEB4-40D5-9E21-9E0A1444740F}|ServiceCenterApp\\ServiceCenterApp.csproj|solutionrelative:servicecenterapp\\app.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{054D7825-CEB4-40D5-9E21-9E0A1444740F}|ServiceCenterApp\\ServiceCenterApp.csproj|D:\\Desktop\\st\\\u0423\u041F03\\new_kursovoi\\ServiceCenterApp\\servicecenterapp\\issuepartwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{054D7825-CEB4-40D5-9E21-9E0A1444740F}|ServiceCenterApp\\ServiceCenterApp.csproj|solutionrelative:servicecenterapp\\issuepartwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{054D7825-CEB4-40D5-9E21-9E0A1444740F}|ServiceCenterApp\\ServiceCenterApp.csproj|D:\\Desktop\\st\\\u0423\u041F03\\new_kursovoi\\ServiceCenterApp\\servicecenterapp\\model1.edmx||{C99AEA30-8E36-4515-B76F-496F5A48A6AA}|",
+      "RelativeMoniker": "D:0:0:{054D7825-CEB4-40D5-9E21-9E0A1444740F}|ServiceCenterApp\\ServiceCenterApp.csproj|solutionrelative:servicecenterapp\\model1.edmx||{C99AEA30-8E36-4515-B76F-496F5A48A6AA}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{054D7825-CEB4-40D5-9E21-9E0A1444740F}|ServiceCenterApp\\ServiceCenterApp.csproj|D:\\Desktop\\st\\\u0423\u041F03\\new_kursovoi\\ServiceCenterApp\\servicecenterapp\\issuepartwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{054D7825-CEB4-40D5-9E21-9E0A1444740F}|ServiceCenterApp\\ServiceCenterApp.csproj|solutionrelative:servicecenterapp\\issuepartwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{054D7825-CEB4-40D5-9E21-9E0A1444740F}|ServiceCenterApp\\ServiceCenterApp.csproj|D:\\Desktop\\st\\\u0423\u041F03\\new_kursovoi\\ServiceCenterApp\\servicecenterapp\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{054D7825-CEB4-40D5-9E21-9E0A1444740F}|ServiceCenterApp\\ServiceCenterApp.csproj|solutionrelative:servicecenterapp\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{054D7825-CEB4-40D5-9E21-9E0A1444740F}|ServiceCenterApp\\ServiceCenterApp.csproj|D:\\Desktop\\st\\\u0423\u041F03\\new_kursovoi\\ServiceCenterApp\\servicecenterapp\\app.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{054D7825-CEB4-40D5-9E21-9E0A1444740F}|ServiceCenterApp\\ServiceCenterApp.csproj|solutionrelative:servicecenterapp\\app.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 4,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "AddPartWindow.xaml.cs",
+              "DocumentMoniker": "D:\\Desktop\\st\\\u0423\u041F03\\new_kursovoi\\ServiceCenterApp\\ServiceCenterApp\\AddPartWindow.xaml.cs",
+              "RelativeDocumentMoniker": "ServiceCenterApp\\AddPartWindow.xaml.cs",
+              "ToolTip": "D:\\Desktop\\st\\\u0423\u041F03\\new_kursovoi\\ServiceCenterApp\\ServiceCenterApp\\AddPartWindow.xaml.cs",
+              "RelativeToolTip": "ServiceCenterApp\\AddPartWindow.xaml.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAeAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-16T14:36:13.037Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "AddPartWindow.xaml",
+              "DocumentMoniker": "D:\\Desktop\\st\\\u0423\u041F03\\new_kursovoi\\ServiceCenterApp\\ServiceCenterApp\\AddPartWindow.xaml",
+              "RelativeDocumentMoniker": "ServiceCenterApp\\AddPartWindow.xaml",
+              "ToolTip": "D:\\Desktop\\st\\\u0423\u041F03\\new_kursovoi\\ServiceCenterApp\\ServiceCenterApp\\AddPartWindow.xaml",
+              "RelativeToolTip": "ServiceCenterApp\\AddPartWindow.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-12-16T14:34:53.997Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "CreateOrderWindow.xaml",
+              "DocumentMoniker": "D:\\Desktop\\st\\\u0423\u041F03\\new_kursovoi\\ServiceCenterApp\\ServiceCenterApp\\CreateOrderWindow.xaml",
+              "RelativeDocumentMoniker": "ServiceCenterApp\\CreateOrderWindow.xaml",
+              "ToolTip": "D:\\Desktop\\st\\\u0423\u041F03\\new_kursovoi\\ServiceCenterApp\\ServiceCenterApp\\CreateOrderWindow.xaml",
+              "RelativeToolTip": "ServiceCenterApp\\CreateOrderWindow.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-12-16T14:18:12.763Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "DashboardWindow.xaml",
+              "DocumentMoniker": "D:\\Desktop\\st\\\u0423\u041F03\\new_kursovoi\\ServiceCenterApp\\ServiceCenterApp\\DashboardWindow.xaml",
+              "RelativeDocumentMoniker": "ServiceCenterApp\\DashboardWindow.xaml",
+              "ToolTip": "D:\\Desktop\\st\\\u0423\u041F03\\new_kursovoi\\ServiceCenterApp\\ServiceCenterApp\\DashboardWindow.xaml",
+              "RelativeToolTip": "ServiceCenterApp\\DashboardWindow.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-12-15T12:10:30.15Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "DashboardWindow.xaml.cs",
+              "DocumentMoniker": "D:\\Desktop\\st\\\u0423\u041F03\\new_kursovoi\\ServiceCenterApp\\ServiceCenterApp\\DashboardWindow.xaml.cs",
+              "RelativeDocumentMoniker": "ServiceCenterApp\\DashboardWindow.xaml.cs",
+              "ToolTip": "D:\\Desktop\\st\\\u0423\u041F03\\new_kursovoi\\ServiceCenterApp\\ServiceCenterApp\\DashboardWindow.xaml.cs",
+              "RelativeToolTip": "ServiceCenterApp\\DashboardWindow.xaml.cs",
+              "ViewState": "AgIAAN8AAAAAAAAAAAAQwOMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-15T12:54:08.799Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "App.xaml",
+              "DocumentMoniker": "D:\\Desktop\\st\\\u0423\u041F03\\new_kursovoi\\ServiceCenterApp\\ServiceCenterApp\\App.xaml",
+              "RelativeDocumentMoniker": "ServiceCenterApp\\App.xaml",
+              "ToolTip": "D:\\Desktop\\st\\\u0423\u041F03\\new_kursovoi\\ServiceCenterApp\\ServiceCenterApp\\App.xaml",
+              "RelativeToolTip": "ServiceCenterApp\\App.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-12-15T12:08:35.815Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "IssuePartWindow.xaml.cs",
+              "DocumentMoniker": "D:\\Desktop\\st\\\u0423\u041F03\\new_kursovoi\\ServiceCenterApp\\ServiceCenterApp\\IssuePartWindow.xaml.cs",
+              "RelativeDocumentMoniker": "ServiceCenterApp\\IssuePartWindow.xaml.cs",
+              "ToolTip": "D:\\Desktop\\st\\\u0423\u041F03\\new_kursovoi\\ServiceCenterApp\\ServiceCenterApp\\IssuePartWindow.xaml.cs",
+              "RelativeToolTip": "ServiceCenterApp\\IssuePartWindow.xaml.cs",
+              "ViewState": "AgIAAB8AAAAAAAAAAAAcwEUAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-15T12:52:33.433Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "Model1.edmx [Diagram1]",
+              "DocumentMoniker": "D:\\Desktop\\st\\\u0423\u041F03\\new_kursovoi\\ServiceCenterApp\\ServiceCenterApp\\Model1.edmx",
+              "RelativeDocumentMoniker": "ServiceCenterApp\\Model1.edmx",
+              "ToolTip": "D:\\Desktop\\st\\\u0423\u041F03\\new_kursovoi\\ServiceCenterApp\\ServiceCenterApp\\Model1.edmx [Diagram1]",
+              "RelativeToolTip": "ServiceCenterApp\\Model1.edmx [Diagram1]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001116|",
+              "WhenOpened": "2026-12-15T12:57:01.724Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "IssuePartWindow.xaml",
+              "DocumentMoniker": "D:\\Desktop\\st\\\u0423\u041F03\\new_kursovoi\\ServiceCenterApp\\ServiceCenterApp\\IssuePartWindow.xaml",
+              "RelativeDocumentMoniker": "ServiceCenterApp\\IssuePartWindow.xaml",
+              "ToolTip": "D:\\Desktop\\st\\\u0423\u041F03\\new_kursovoi\\ServiceCenterApp\\ServiceCenterApp\\IssuePartWindow.xaml",
+              "RelativeToolTip": "ServiceCenterApp\\IssuePartWindow.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-12-15T12:52:14.097Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "CreateOrderWindow.xaml.cs",
+              "DocumentMoniker": "D:\\Desktop\\st\\\u0423\u041F03\\new_kursovoi\\ServiceCenterApp\\ServiceCenterApp\\CreateOrderWindow.xaml.cs",
+              "RelativeDocumentMoniker": "ServiceCenterApp\\CreateOrderWindow.xaml.cs",
+              "ToolTip": "D:\\Desktop\\st\\\u0423\u041F03\\new_kursovoi\\ServiceCenterApp\\ServiceCenterApp\\CreateOrderWindow.xaml.cs",
+              "RelativeToolTip": "ServiceCenterApp\\CreateOrderWindow.xaml.cs",
+              "ViewState": "AgIAAEgAAAAAAAAAAAAuwGsAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-15T12:49:50.505Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "MainWindow.xaml.cs",
+              "DocumentMoniker": "D:\\Desktop\\st\\\u0423\u041F03\\new_kursovoi\\ServiceCenterApp\\ServiceCenterApp\\MainWindow.xaml.cs",
+              "RelativeDocumentMoniker": "ServiceCenterApp\\MainWindow.xaml.cs",
+              "ToolTip": "D:\\Desktop\\st\\\u0423\u041F03\\new_kursovoi\\ServiceCenterApp\\ServiceCenterApp\\MainWindow.xaml.cs",
+              "RelativeToolTip": "ServiceCenterApp\\MainWindow.xaml.cs",
+              "ViewState": "AgIAAAIAAAAAAAAAAAAuwAwAAABFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-15T12:03:01.371Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "App.xaml.cs",
+              "DocumentMoniker": "D:\\Desktop\\st\\\u0423\u041F03\\new_kursovoi\\ServiceCenterApp\\ServiceCenterApp\\App.xaml.cs",
+              "RelativeDocumentMoniker": "ServiceCenterApp\\App.xaml.cs",
+              "ToolTip": "D:\\Desktop\\st\\\u0423\u041F03\\new_kursovoi\\ServiceCenterApp\\ServiceCenterApp\\App.xaml.cs",
+              "RelativeToolTip": "ServiceCenterApp\\App.xaml.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAArAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-15T12:07:02.674Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "MainWindow.xaml",
+              "DocumentMoniker": "D:\\Desktop\\st\\\u0423\u041F03\\new_kursovoi\\ServiceCenterApp\\ServiceCenterApp\\MainWindow.xaml",
+              "RelativeDocumentMoniker": "ServiceCenterApp\\MainWindow.xaml",
+              "ToolTip": "D:\\Desktop\\st\\\u0423\u041F03\\new_kursovoi\\ServiceCenterApp\\ServiceCenterApp\\MainWindow.xaml",
+              "RelativeToolTip": "ServiceCenterApp\\MainWindow.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-12-15T12:03:03.251Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

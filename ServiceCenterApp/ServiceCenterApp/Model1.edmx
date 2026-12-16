@@ -1,0 +1,951 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="Хранилище user42_dbModel" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="Service_Devices">
+          <Key>
+            <PropertyRef Name="DevicesID" />
+          </Key>
+          <Property Name="DevicesID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Brand" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="Model" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="SerialNumber" Type="varchar" MaxLength="50" />
+          <Property Name="ManufacturerID" Type="int" />
+        </EntityType>
+        <EntityType Name="Service_Manufacturers">
+          <Key>
+            <PropertyRef Name="ManufacturerID" />
+          </Key>
+          <Property Name="ManufacturerID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Name" Type="varchar" MaxLength="100" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Service_OrderParts">
+          <Key>
+            <PropertyRef Name="OrderPartID" />
+          </Key>
+          <Property Name="OrderPartID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="OrderID" Type="int" Nullable="false" />
+          <Property Name="PartID" Type="int" Nullable="false" />
+          <Property Name="Quantity" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Service_Orders">
+          <Key>
+            <PropertyRef Name="OrderID" />
+          </Key>
+          <Property Name="OrderID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ClientID" Type="int" Nullable="false" />
+          <Property Name="DeviceID" Type="int" Nullable="false" />
+          <Property Name="MasterID" Type="int" />
+          <Property Name="Status" Type="varchar" MaxLength="30" Nullable="false" />
+          <Property Name="Description" Type="varchar" MaxLength="255" />
+          <Property Name="OrderDate" Type="date" Nullable="false" />
+          <Property Name="Deadline" Type="date" />
+          <Property Name="InspectionCost" Type="decimal" Precision="10" Scale="2" />
+          <Property Name="TotalCost" Type="decimal" Precision="10" Scale="2" />
+        </EntityType>
+        <EntityType Name="Service_Parts">
+          <Key>
+            <PropertyRef Name="PartID" />
+          </Key>
+          <Property Name="PartID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="PartName" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="DeviceModel" Type="varchar" MaxLength="50" />
+          <Property Name="Quantity" Type="int" Nullable="false" />
+          <Property Name="MinQuantity" Type="int" />
+          <Property Name="Price" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="ManufacturerID" Type="int" />
+        </EntityType>
+        <EntityType Name="Service_PrimaryInspections">
+          <Key>
+            <PropertyRef Name="PrimaryInspectionID" />
+          </Key>
+          <Property Name="PrimaryInspectionID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="OrderID" Type="int" Nullable="false" />
+          <Property Name="Scratches" Type="varchar" MaxLength="255" />
+          <Property Name="ClientProblem" Type="varchar" MaxLength="500" Nullable="false" />
+          <Property Name="InspectionDate" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Service_Purchases">
+          <Key>
+            <PropertyRef Name="PurchaseID" />
+          </Key>
+          <Property Name="PurchaseID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="PartID" Type="int" Nullable="false" />
+          <Property Name="Quantity" Type="int" Nullable="false" />
+          <Property Name="PurchaseDate" Type="date" Nullable="false" />
+          <Property Name="Supplier" Type="varchar" MaxLength="150" />
+        </EntityType>
+        <EntityType Name="Service_Roles">
+          <Key>
+            <PropertyRef Name="RoleID" />
+          </Key>
+          <Property Name="RoleID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="RoleName" Type="varchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Service_SecondaryInspections">
+          <Key>
+            <PropertyRef Name="SecondaryInspectionID" />
+          </Key>
+          <Property Name="SecondaryInspectionID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="OrderID" Type="int" Nullable="false" />
+          <Property Name="EngineerID" Type="int" Nullable="false" />
+          <Property Name="FoundDefects" Type="varchar" MaxLength="500" Nullable="false" />
+          <Property Name="RequiredParts" Type="varchar" MaxLength="500" />
+          <Property Name="Conclusion" Type="varchar" MaxLength="500" />
+          <Property Name="InspectionDate" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Service_Services">
+          <Key>
+            <PropertyRef Name="ServiceID" />
+          </Key>
+          <Property Name="ServiceID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ServiceName" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="Price" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Service_Specializations">
+          <Key>
+            <PropertyRef Name="SpecializationID" />
+          </Key>
+          <Property Name="SpecializationID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Name" Type="varchar" MaxLength="100" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Service_Users">
+          <Key>
+            <PropertyRef Name="UserID" />
+          </Key>
+          <Property Name="UserID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="FirstName" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="LastName" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="Phone" Type="varchar" MaxLength="20" />
+          <Property Name="Email" Type="varchar" MaxLength="100" />
+          <Property Name="Password" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="RoleID" Type="int" Nullable="false" />
+          <Property Name="SpecializationID" Type="int" />
+        </EntityType>
+        <EntityType Name="Service_WorkSchedules">
+          <Key>
+            <PropertyRef Name="ScheduleID" />
+          </Key>
+          <Property Name="ScheduleID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="EngineerID" Type="int" Nullable="false" />
+          <Property Name="WorkDate" Type="date" Nullable="false" />
+          <Property Name="ShiftStart" Type="time" Precision="7" Nullable="false" />
+          <Property Name="ShiftEnd" Type="time" Precision="7" Nullable="false" />
+        </EntityType>
+        <Association Name="FK_Service_Devices_Manuf">
+          <End Role="Service_Manufacturers" Type="Self.Service_Manufacturers" Multiplicity="0..1" />
+          <End Role="Service_Devices" Type="Self.Service_Devices" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Service_Manufacturers">
+              <PropertyRef Name="ManufacturerID" />
+            </Principal>
+            <Dependent Role="Service_Devices">
+              <PropertyRef Name="ManufacturerID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Service_OrderParts_Order">
+          <End Role="Service_Orders" Type="Self.Service_Orders" Multiplicity="1" />
+          <End Role="Service_OrderParts" Type="Self.Service_OrderParts" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Service_Orders">
+              <PropertyRef Name="OrderID" />
+            </Principal>
+            <Dependent Role="Service_OrderParts">
+              <PropertyRef Name="OrderID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Service_OrderParts_Part">
+          <End Role="Service_Parts" Type="Self.Service_Parts" Multiplicity="1" />
+          <End Role="Service_OrderParts" Type="Self.Service_OrderParts" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Service_Parts">
+              <PropertyRef Name="PartID" />
+            </Principal>
+            <Dependent Role="Service_OrderParts">
+              <PropertyRef Name="PartID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Service_Orders_Client">
+          <End Role="Service_Users" Type="Self.Service_Users" Multiplicity="1" />
+          <End Role="Service_Orders" Type="Self.Service_Orders" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Service_Users">
+              <PropertyRef Name="UserID" />
+            </Principal>
+            <Dependent Role="Service_Orders">
+              <PropertyRef Name="ClientID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Service_Orders_Device">
+          <End Role="Service_Devices" Type="Self.Service_Devices" Multiplicity="1" />
+          <End Role="Service_Orders" Type="Self.Service_Orders" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Service_Devices">
+              <PropertyRef Name="DevicesID" />
+            </Principal>
+            <Dependent Role="Service_Orders">
+              <PropertyRef Name="DeviceID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Service_Orders_Master">
+          <End Role="Service_Users" Type="Self.Service_Users" Multiplicity="0..1" />
+          <End Role="Service_Orders" Type="Self.Service_Orders" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Service_Users">
+              <PropertyRef Name="UserID" />
+            </Principal>
+            <Dependent Role="Service_Orders">
+              <PropertyRef Name="MasterID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Service_Parts_Manuf">
+          <End Role="Service_Manufacturers" Type="Self.Service_Manufacturers" Multiplicity="0..1" />
+          <End Role="Service_Parts" Type="Self.Service_Parts" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Service_Manufacturers">
+              <PropertyRef Name="ManufacturerID" />
+            </Principal>
+            <Dependent Role="Service_Parts">
+              <PropertyRef Name="ManufacturerID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Service_Primary_Order">
+          <End Role="Service_Orders" Type="Self.Service_Orders" Multiplicity="1" />
+          <End Role="Service_PrimaryInspections" Type="Self.Service_PrimaryInspections" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Service_Orders">
+              <PropertyRef Name="OrderID" />
+            </Principal>
+            <Dependent Role="Service_PrimaryInspections">
+              <PropertyRef Name="OrderID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Service_Purchases_Part">
+          <End Role="Service_Parts" Type="Self.Service_Parts" Multiplicity="1" />
+          <End Role="Service_Purchases" Type="Self.Service_Purchases" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Service_Parts">
+              <PropertyRef Name="PartID" />
+            </Principal>
+            <Dependent Role="Service_Purchases">
+              <PropertyRef Name="PartID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Service_Schedule_User">
+          <End Role="Service_Users" Type="Self.Service_Users" Multiplicity="1" />
+          <End Role="Service_WorkSchedules" Type="Self.Service_WorkSchedules" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Service_Users">
+              <PropertyRef Name="UserID" />
+            </Principal>
+            <Dependent Role="Service_WorkSchedules">
+              <PropertyRef Name="EngineerID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Service_Secondary_Eng">
+          <End Role="Service_Users" Type="Self.Service_Users" Multiplicity="1" />
+          <End Role="Service_SecondaryInspections" Type="Self.Service_SecondaryInspections" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Service_Users">
+              <PropertyRef Name="UserID" />
+            </Principal>
+            <Dependent Role="Service_SecondaryInspections">
+              <PropertyRef Name="EngineerID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Service_Secondary_Order">
+          <End Role="Service_Orders" Type="Self.Service_Orders" Multiplicity="1" />
+          <End Role="Service_SecondaryInspections" Type="Self.Service_SecondaryInspections" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Service_Orders">
+              <PropertyRef Name="OrderID" />
+            </Principal>
+            <Dependent Role="Service_SecondaryInspections">
+              <PropertyRef Name="OrderID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Service_Users_Roles">
+          <End Role="Service_Roles" Type="Self.Service_Roles" Multiplicity="1" />
+          <End Role="Service_Users" Type="Self.Service_Users" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Service_Roles">
+              <PropertyRef Name="RoleID" />
+            </Principal>
+            <Dependent Role="Service_Users">
+              <PropertyRef Name="RoleID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Service_Users_Spec">
+          <End Role="Service_Specializations" Type="Self.Service_Specializations" Multiplicity="0..1" />
+          <End Role="Service_Users" Type="Self.Service_Users" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Service_Specializations">
+              <PropertyRef Name="SpecializationID" />
+            </Principal>
+            <Dependent Role="Service_Users">
+              <PropertyRef Name="SpecializationID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="Хранилище user42_dbModelContainer">
+          <EntitySet Name="Service_Devices" EntityType="Self.Service_Devices" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Service_Manufacturers" EntityType="Self.Service_Manufacturers" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Service_OrderParts" EntityType="Self.Service_OrderParts" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Service_Orders" EntityType="Self.Service_Orders" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Service_Parts" EntityType="Self.Service_Parts" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Service_PrimaryInspections" EntityType="Self.Service_PrimaryInspections" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Service_Purchases" EntityType="Self.Service_Purchases" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Service_Roles" EntityType="Self.Service_Roles" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Service_SecondaryInspections" EntityType="Self.Service_SecondaryInspections" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Service_Services" EntityType="Self.Service_Services" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Service_Specializations" EntityType="Self.Service_Specializations" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Service_Users" EntityType="Self.Service_Users" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Service_WorkSchedules" EntityType="Self.Service_WorkSchedules" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK_Service_Devices_Manuf" Association="Self.FK_Service_Devices_Manuf">
+            <End Role="Service_Manufacturers" EntitySet="Service_Manufacturers" />
+            <End Role="Service_Devices" EntitySet="Service_Devices" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Service_OrderParts_Order" Association="Self.FK_Service_OrderParts_Order">
+            <End Role="Service_Orders" EntitySet="Service_Orders" />
+            <End Role="Service_OrderParts" EntitySet="Service_OrderParts" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Service_OrderParts_Part" Association="Self.FK_Service_OrderParts_Part">
+            <End Role="Service_Parts" EntitySet="Service_Parts" />
+            <End Role="Service_OrderParts" EntitySet="Service_OrderParts" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Service_Orders_Client" Association="Self.FK_Service_Orders_Client">
+            <End Role="Service_Users" EntitySet="Service_Users" />
+            <End Role="Service_Orders" EntitySet="Service_Orders" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Service_Orders_Device" Association="Self.FK_Service_Orders_Device">
+            <End Role="Service_Devices" EntitySet="Service_Devices" />
+            <End Role="Service_Orders" EntitySet="Service_Orders" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Service_Orders_Master" Association="Self.FK_Service_Orders_Master">
+            <End Role="Service_Users" EntitySet="Service_Users" />
+            <End Role="Service_Orders" EntitySet="Service_Orders" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Service_Parts_Manuf" Association="Self.FK_Service_Parts_Manuf">
+            <End Role="Service_Manufacturers" EntitySet="Service_Manufacturers" />
+            <End Role="Service_Parts" EntitySet="Service_Parts" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Service_Primary_Order" Association="Self.FK_Service_Primary_Order">
+            <End Role="Service_Orders" EntitySet="Service_Orders" />
+            <End Role="Service_PrimaryInspections" EntitySet="Service_PrimaryInspections" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Service_Purchases_Part" Association="Self.FK_Service_Purchases_Part">
+            <End Role="Service_Parts" EntitySet="Service_Parts" />
+            <End Role="Service_Purchases" EntitySet="Service_Purchases" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Service_Schedule_User" Association="Self.FK_Service_Schedule_User">
+            <End Role="Service_Users" EntitySet="Service_Users" />
+            <End Role="Service_WorkSchedules" EntitySet="Service_WorkSchedules" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Service_Secondary_Eng" Association="Self.FK_Service_Secondary_Eng">
+            <End Role="Service_Users" EntitySet="Service_Users" />
+            <End Role="Service_SecondaryInspections" EntitySet="Service_SecondaryInspections" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Service_Secondary_Order" Association="Self.FK_Service_Secondary_Order">
+            <End Role="Service_Orders" EntitySet="Service_Orders" />
+            <End Role="Service_SecondaryInspections" EntitySet="Service_SecondaryInspections" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Service_Users_Roles" Association="Self.FK_Service_Users_Roles">
+            <End Role="Service_Roles" EntitySet="Service_Roles" />
+            <End Role="Service_Users" EntitySet="Service_Users" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Service_Users_Spec" Association="Self.FK_Service_Users_Spec">
+            <End Role="Service_Specializations" EntitySet="Service_Specializations" />
+            <End Role="Service_Users" EntitySet="Service_Users" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="user42_dbModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="Service_Devices">
+          <Key>
+            <PropertyRef Name="DevicesID" />
+          </Key>
+          <Property Name="DevicesID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Brand" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Model" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="SerialNumber" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="ManufacturerID" Type="Int32" />
+          <NavigationProperty Name="Service_Manufacturers" Relationship="Self.FK_Service_Devices_Manuf" FromRole="Service_Devices" ToRole="Service_Manufacturers" />
+          <NavigationProperty Name="Service_Orders" Relationship="Self.FK_Service_Orders_Device" FromRole="Service_Devices" ToRole="Service_Orders" />
+        </EntityType>
+        <EntityType Name="Service_Manufacturers">
+          <Key>
+            <PropertyRef Name="ManufacturerID" />
+          </Key>
+          <Property Name="ManufacturerID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <NavigationProperty Name="Service_Devices" Relationship="Self.FK_Service_Devices_Manuf" FromRole="Service_Manufacturers" ToRole="Service_Devices" />
+          <NavigationProperty Name="Service_Parts" Relationship="Self.FK_Service_Parts_Manuf" FromRole="Service_Manufacturers" ToRole="Service_Parts" />
+        </EntityType>
+        <EntityType Name="Service_OrderParts">
+          <Key>
+            <PropertyRef Name="OrderPartID" />
+          </Key>
+          <Property Name="OrderPartID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="OrderID" Type="Int32" Nullable="false" />
+          <Property Name="PartID" Type="Int32" Nullable="false" />
+          <Property Name="Quantity" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Service_Orders" Relationship="Self.FK_Service_OrderParts_Order" FromRole="Service_OrderParts" ToRole="Service_Orders" />
+          <NavigationProperty Name="Service_Parts" Relationship="Self.FK_Service_OrderParts_Part" FromRole="Service_OrderParts" ToRole="Service_Parts" />
+        </EntityType>
+        <EntityType Name="Service_Orders">
+          <Key>
+            <PropertyRef Name="OrderID" />
+          </Key>
+          <Property Name="OrderID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ClientID" Type="Int32" Nullable="false" />
+          <Property Name="DeviceID" Type="Int32" Nullable="false" />
+          <Property Name="MasterID" Type="Int32" />
+          <Property Name="Status" Type="String" MaxLength="30" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Description" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="OrderDate" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="Deadline" Type="DateTime" Precision="0" />
+          <Property Name="InspectionCost" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="TotalCost" Type="Decimal" Precision="10" Scale="2" />
+          <NavigationProperty Name="Service_Devices" Relationship="Self.FK_Service_Orders_Device" FromRole="Service_Orders" ToRole="Service_Devices" />
+          <NavigationProperty Name="Service_OrderParts" Relationship="Self.FK_Service_OrderParts_Order" FromRole="Service_Orders" ToRole="Service_OrderParts" />
+          <NavigationProperty Name="Service_Users" Relationship="Self.FK_Service_Orders_Client" FromRole="Service_Orders" ToRole="Service_Users" />
+          <NavigationProperty Name="Service_Users1" Relationship="Self.FK_Service_Orders_Master" FromRole="Service_Orders" ToRole="Service_Users" />
+          <NavigationProperty Name="Service_PrimaryInspections" Relationship="Self.FK_Service_Primary_Order" FromRole="Service_Orders" ToRole="Service_PrimaryInspections" />
+          <NavigationProperty Name="Service_SecondaryInspections" Relationship="Self.FK_Service_Secondary_Order" FromRole="Service_Orders" ToRole="Service_SecondaryInspections" />
+        </EntityType>
+        <EntityType Name="Service_Parts">
+          <Key>
+            <PropertyRef Name="PartID" />
+          </Key>
+          <Property Name="PartID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PartName" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="DeviceModel" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Quantity" Type="Int32" Nullable="false" />
+          <Property Name="MinQuantity" Type="Int32" />
+          <Property Name="Price" Type="Decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="ManufacturerID" Type="Int32" />
+          <NavigationProperty Name="Service_Manufacturers" Relationship="Self.FK_Service_Parts_Manuf" FromRole="Service_Parts" ToRole="Service_Manufacturers" />
+          <NavigationProperty Name="Service_OrderParts" Relationship="Self.FK_Service_OrderParts_Part" FromRole="Service_Parts" ToRole="Service_OrderParts" />
+          <NavigationProperty Name="Service_Purchases" Relationship="Self.FK_Service_Purchases_Part" FromRole="Service_Parts" ToRole="Service_Purchases" />
+        </EntityType>
+        <EntityType Name="Service_PrimaryInspections">
+          <Key>
+            <PropertyRef Name="PrimaryInspectionID" />
+          </Key>
+          <Property Name="PrimaryInspectionID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="OrderID" Type="Int32" Nullable="false" />
+          <Property Name="Scratches" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="ClientProblem" Type="String" MaxLength="500" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="InspectionDate" Type="DateTime" Nullable="false" Precision="0" />
+          <NavigationProperty Name="Service_Orders" Relationship="Self.FK_Service_Primary_Order" FromRole="Service_PrimaryInspections" ToRole="Service_Orders" />
+        </EntityType>
+        <EntityType Name="Service_Purchases">
+          <Key>
+            <PropertyRef Name="PurchaseID" />
+          </Key>
+          <Property Name="PurchaseID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PartID" Type="Int32" Nullable="false" />
+          <Property Name="Quantity" Type="Int32" Nullable="false" />
+          <Property Name="PurchaseDate" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="Supplier" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="Service_Parts" Relationship="Self.FK_Service_Purchases_Part" FromRole="Service_Purchases" ToRole="Service_Parts" />
+        </EntityType>
+        <EntityType Name="Service_Roles">
+          <Key>
+            <PropertyRef Name="RoleID" />
+          </Key>
+          <Property Name="RoleID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="RoleName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <NavigationProperty Name="Service_Users" Relationship="Self.FK_Service_Users_Roles" FromRole="Service_Roles" ToRole="Service_Users" />
+        </EntityType>
+        <EntityType Name="Service_SecondaryInspections">
+          <Key>
+            <PropertyRef Name="SecondaryInspectionID" />
+          </Key>
+          <Property Name="SecondaryInspectionID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="OrderID" Type="Int32" Nullable="false" />
+          <Property Name="EngineerID" Type="Int32" Nullable="false" />
+          <Property Name="FoundDefects" Type="String" MaxLength="500" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="RequiredParts" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="Conclusion" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="InspectionDate" Type="DateTime" Nullable="false" Precision="0" />
+          <NavigationProperty Name="Service_Orders" Relationship="Self.FK_Service_Secondary_Order" FromRole="Service_SecondaryInspections" ToRole="Service_Orders" />
+          <NavigationProperty Name="Service_Users" Relationship="Self.FK_Service_Secondary_Eng" FromRole="Service_SecondaryInspections" ToRole="Service_Users" />
+        </EntityType>
+        <EntityType Name="Service_Services">
+          <Key>
+            <PropertyRef Name="ServiceID" />
+          </Key>
+          <Property Name="ServiceID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ServiceName" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Price" Type="Decimal" Precision="10" Scale="2" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Service_Specializations">
+          <Key>
+            <PropertyRef Name="SpecializationID" />
+          </Key>
+          <Property Name="SpecializationID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <NavigationProperty Name="Service_Users" Relationship="Self.FK_Service_Users_Spec" FromRole="Service_Specializations" ToRole="Service_Users" />
+        </EntityType>
+        <EntityType Name="Service_Users">
+          <Key>
+            <PropertyRef Name="UserID" />
+          </Key>
+          <Property Name="UserID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="FirstName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="LastName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Phone" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="Email" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="Password" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="RoleID" Type="Int32" Nullable="false" />
+          <Property Name="SpecializationID" Type="Int32" />
+          <NavigationProperty Name="Service_Orders" Relationship="Self.FK_Service_Orders_Client" FromRole="Service_Users" ToRole="Service_Orders" />
+          <NavigationProperty Name="Service_Orders1" Relationship="Self.FK_Service_Orders_Master" FromRole="Service_Users" ToRole="Service_Orders" />
+          <NavigationProperty Name="Service_Roles" Relationship="Self.FK_Service_Users_Roles" FromRole="Service_Users" ToRole="Service_Roles" />
+          <NavigationProperty Name="Service_SecondaryInspections" Relationship="Self.FK_Service_Secondary_Eng" FromRole="Service_Users" ToRole="Service_SecondaryInspections" />
+          <NavigationProperty Name="Service_Specializations" Relationship="Self.FK_Service_Users_Spec" FromRole="Service_Users" ToRole="Service_Specializations" />
+          <NavigationProperty Name="Service_WorkSchedules" Relationship="Self.FK_Service_Schedule_User" FromRole="Service_Users" ToRole="Service_WorkSchedules" />
+        </EntityType>
+        <EntityType Name="Service_WorkSchedules">
+          <Key>
+            <PropertyRef Name="ScheduleID" />
+          </Key>
+          <Property Name="ScheduleID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="EngineerID" Type="Int32" Nullable="false" />
+          <Property Name="WorkDate" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="ShiftStart" Type="Time" Nullable="false" Precision="7" />
+          <Property Name="ShiftEnd" Type="Time" Nullable="false" Precision="7" />
+          <NavigationProperty Name="Service_Users" Relationship="Self.FK_Service_Schedule_User" FromRole="Service_WorkSchedules" ToRole="Service_Users" />
+        </EntityType>
+        <Association Name="FK_Service_Devices_Manuf">
+          <End Role="Service_Manufacturers" Type="Self.Service_Manufacturers" Multiplicity="0..1" />
+          <End Role="Service_Devices" Type="Self.Service_Devices" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Service_Manufacturers">
+              <PropertyRef Name="ManufacturerID" />
+            </Principal>
+            <Dependent Role="Service_Devices">
+              <PropertyRef Name="ManufacturerID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Service_Orders_Device">
+          <End Role="Service_Devices" Type="Self.Service_Devices" Multiplicity="1" />
+          <End Role="Service_Orders" Type="Self.Service_Orders" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Service_Devices">
+              <PropertyRef Name="DevicesID" />
+            </Principal>
+            <Dependent Role="Service_Orders">
+              <PropertyRef Name="DeviceID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Service_Parts_Manuf">
+          <End Role="Service_Manufacturers" Type="Self.Service_Manufacturers" Multiplicity="0..1" />
+          <End Role="Service_Parts" Type="Self.Service_Parts" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Service_Manufacturers">
+              <PropertyRef Name="ManufacturerID" />
+            </Principal>
+            <Dependent Role="Service_Parts">
+              <PropertyRef Name="ManufacturerID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Service_OrderParts_Order">
+          <End Role="Service_Orders" Type="Self.Service_Orders" Multiplicity="1" />
+          <End Role="Service_OrderParts" Type="Self.Service_OrderParts" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Service_Orders">
+              <PropertyRef Name="OrderID" />
+            </Principal>
+            <Dependent Role="Service_OrderParts">
+              <PropertyRef Name="OrderID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Service_OrderParts_Part">
+          <End Role="Service_Parts" Type="Self.Service_Parts" Multiplicity="1" />
+          <End Role="Service_OrderParts" Type="Self.Service_OrderParts" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Service_Parts">
+              <PropertyRef Name="PartID" />
+            </Principal>
+            <Dependent Role="Service_OrderParts">
+              <PropertyRef Name="PartID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Service_Orders_Client">
+          <End Role="Service_Users" Type="Self.Service_Users" Multiplicity="1" />
+          <End Role="Service_Orders" Type="Self.Service_Orders" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Service_Users">
+              <PropertyRef Name="UserID" />
+            </Principal>
+            <Dependent Role="Service_Orders">
+              <PropertyRef Name="ClientID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Service_Orders_Master">
+          <End Role="Service_Users" Type="Self.Service_Users" Multiplicity="0..1" />
+          <End Role="Service_Orders" Type="Self.Service_Orders" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Service_Users">
+              <PropertyRef Name="UserID" />
+            </Principal>
+            <Dependent Role="Service_Orders">
+              <PropertyRef Name="MasterID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Service_Primary_Order">
+          <End Role="Service_Orders" Type="Self.Service_Orders" Multiplicity="1" />
+          <End Role="Service_PrimaryInspections" Type="Self.Service_PrimaryInspections" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Service_Orders">
+              <PropertyRef Name="OrderID" />
+            </Principal>
+            <Dependent Role="Service_PrimaryInspections">
+              <PropertyRef Name="OrderID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Service_Secondary_Order">
+          <End Role="Service_Orders" Type="Self.Service_Orders" Multiplicity="1" />
+          <End Role="Service_SecondaryInspections" Type="Self.Service_SecondaryInspections" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Service_Orders">
+              <PropertyRef Name="OrderID" />
+            </Principal>
+            <Dependent Role="Service_SecondaryInspections">
+              <PropertyRef Name="OrderID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Service_Purchases_Part">
+          <End Role="Service_Parts" Type="Self.Service_Parts" Multiplicity="1" />
+          <End Role="Service_Purchases" Type="Self.Service_Purchases" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Service_Parts">
+              <PropertyRef Name="PartID" />
+            </Principal>
+            <Dependent Role="Service_Purchases">
+              <PropertyRef Name="PartID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Service_Users_Roles">
+          <End Role="Service_Roles" Type="Self.Service_Roles" Multiplicity="1" />
+          <End Role="Service_Users" Type="Self.Service_Users" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Service_Roles">
+              <PropertyRef Name="RoleID" />
+            </Principal>
+            <Dependent Role="Service_Users">
+              <PropertyRef Name="RoleID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Service_Secondary_Eng">
+          <End Role="Service_Users" Type="Self.Service_Users" Multiplicity="1" />
+          <End Role="Service_SecondaryInspections" Type="Self.Service_SecondaryInspections" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Service_Users">
+              <PropertyRef Name="UserID" />
+            </Principal>
+            <Dependent Role="Service_SecondaryInspections">
+              <PropertyRef Name="EngineerID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Service_Users_Spec">
+          <End Role="Service_Specializations" Type="Self.Service_Specializations" Multiplicity="0..1" />
+          <End Role="Service_Users" Type="Self.Service_Users" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Service_Specializations">
+              <PropertyRef Name="SpecializationID" />
+            </Principal>
+            <Dependent Role="Service_Users">
+              <PropertyRef Name="SpecializationID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Service_Schedule_User">
+          <End Role="Service_Users" Type="Self.Service_Users" Multiplicity="1" />
+          <End Role="Service_WorkSchedules" Type="Self.Service_WorkSchedules" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Service_Users">
+              <PropertyRef Name="UserID" />
+            </Principal>
+            <Dependent Role="Service_WorkSchedules">
+              <PropertyRef Name="EngineerID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="user42_dbEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="Service_Devices" EntityType="Self.Service_Devices" />
+          <EntitySet Name="Service_Manufacturers" EntityType="Self.Service_Manufacturers" />
+          <EntitySet Name="Service_OrderParts" EntityType="Self.Service_OrderParts" />
+          <EntitySet Name="Service_Orders" EntityType="Self.Service_Orders" />
+          <EntitySet Name="Service_Parts" EntityType="Self.Service_Parts" />
+          <EntitySet Name="Service_PrimaryInspections" EntityType="Self.Service_PrimaryInspections" />
+          <EntitySet Name="Service_Purchases" EntityType="Self.Service_Purchases" />
+          <EntitySet Name="Service_Roles" EntityType="Self.Service_Roles" />
+          <EntitySet Name="Service_SecondaryInspections" EntityType="Self.Service_SecondaryInspections" />
+          <EntitySet Name="Service_Services" EntityType="Self.Service_Services" />
+          <EntitySet Name="Service_Specializations" EntityType="Self.Service_Specializations" />
+          <EntitySet Name="Service_Users" EntityType="Self.Service_Users" />
+          <EntitySet Name="Service_WorkSchedules" EntityType="Self.Service_WorkSchedules" />
+          <AssociationSet Name="FK_Service_Devices_Manuf" Association="Self.FK_Service_Devices_Manuf">
+            <End Role="Service_Manufacturers" EntitySet="Service_Manufacturers" />
+            <End Role="Service_Devices" EntitySet="Service_Devices" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Service_Orders_Device" Association="Self.FK_Service_Orders_Device">
+            <End Role="Service_Devices" EntitySet="Service_Devices" />
+            <End Role="Service_Orders" EntitySet="Service_Orders" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Service_Parts_Manuf" Association="Self.FK_Service_Parts_Manuf">
+            <End Role="Service_Manufacturers" EntitySet="Service_Manufacturers" />
+            <End Role="Service_Parts" EntitySet="Service_Parts" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Service_OrderParts_Order" Association="Self.FK_Service_OrderParts_Order">
+            <End Role="Service_Orders" EntitySet="Service_Orders" />
+            <End Role="Service_OrderParts" EntitySet="Service_OrderParts" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Service_OrderParts_Part" Association="Self.FK_Service_OrderParts_Part">
+            <End Role="Service_Parts" EntitySet="Service_Parts" />
+            <End Role="Service_OrderParts" EntitySet="Service_OrderParts" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Service_Orders_Client" Association="Self.FK_Service_Orders_Client">
+            <End Role="Service_Users" EntitySet="Service_Users" />
+            <End Role="Service_Orders" EntitySet="Service_Orders" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Service_Orders_Master" Association="Self.FK_Service_Orders_Master">
+            <End Role="Service_Users" EntitySet="Service_Users" />
+            <End Role="Service_Orders" EntitySet="Service_Orders" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Service_Primary_Order" Association="Self.FK_Service_Primary_Order">
+            <End Role="Service_Orders" EntitySet="Service_Orders" />
+            <End Role="Service_PrimaryInspections" EntitySet="Service_PrimaryInspections" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Service_Secondary_Order" Association="Self.FK_Service_Secondary_Order">
+            <End Role="Service_Orders" EntitySet="Service_Orders" />
+            <End Role="Service_SecondaryInspections" EntitySet="Service_SecondaryInspections" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Service_Purchases_Part" Association="Self.FK_Service_Purchases_Part">
+            <End Role="Service_Parts" EntitySet="Service_Parts" />
+            <End Role="Service_Purchases" EntitySet="Service_Purchases" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Service_Users_Roles" Association="Self.FK_Service_Users_Roles">
+            <End Role="Service_Roles" EntitySet="Service_Roles" />
+            <End Role="Service_Users" EntitySet="Service_Users" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Service_Secondary_Eng" Association="Self.FK_Service_Secondary_Eng">
+            <End Role="Service_Users" EntitySet="Service_Users" />
+            <End Role="Service_SecondaryInspections" EntitySet="Service_SecondaryInspections" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Service_Users_Spec" Association="Self.FK_Service_Users_Spec">
+            <End Role="Service_Specializations" EntitySet="Service_Specializations" />
+            <End Role="Service_Users" EntitySet="Service_Users" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Service_Schedule_User" Association="Self.FK_Service_Schedule_User">
+            <End Role="Service_Users" EntitySet="Service_Users" />
+            <End Role="Service_WorkSchedules" EntitySet="Service_WorkSchedules" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="Хранилище user42_dbModelContainer" CdmEntityContainer="user42_dbEntities">
+          <EntitySetMapping Name="Service_Devices">
+            <EntityTypeMapping TypeName="user42_dbModel.Service_Devices">
+              <MappingFragment StoreEntitySet="Service_Devices">
+                <ScalarProperty Name="DevicesID" ColumnName="DevicesID" />
+                <ScalarProperty Name="Brand" ColumnName="Brand" />
+                <ScalarProperty Name="Model" ColumnName="Model" />
+                <ScalarProperty Name="SerialNumber" ColumnName="SerialNumber" />
+                <ScalarProperty Name="ManufacturerID" ColumnName="ManufacturerID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Service_Manufacturers">
+            <EntityTypeMapping TypeName="user42_dbModel.Service_Manufacturers">
+              <MappingFragment StoreEntitySet="Service_Manufacturers">
+                <ScalarProperty Name="ManufacturerID" ColumnName="ManufacturerID" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Service_OrderParts">
+            <EntityTypeMapping TypeName="user42_dbModel.Service_OrderParts">
+              <MappingFragment StoreEntitySet="Service_OrderParts">
+                <ScalarProperty Name="OrderPartID" ColumnName="OrderPartID" />
+                <ScalarProperty Name="OrderID" ColumnName="OrderID" />
+                <ScalarProperty Name="PartID" ColumnName="PartID" />
+                <ScalarProperty Name="Quantity" ColumnName="Quantity" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Service_Orders">
+            <EntityTypeMapping TypeName="user42_dbModel.Service_Orders">
+              <MappingFragment StoreEntitySet="Service_Orders">
+                <ScalarProperty Name="OrderID" ColumnName="OrderID" />
+                <ScalarProperty Name="ClientID" ColumnName="ClientID" />
+                <ScalarProperty Name="DeviceID" ColumnName="DeviceID" />
+                <ScalarProperty Name="MasterID" ColumnName="MasterID" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="OrderDate" ColumnName="OrderDate" />
+                <ScalarProperty Name="Deadline" ColumnName="Deadline" />
+                <ScalarProperty Name="InspectionCost" ColumnName="InspectionCost" />
+                <ScalarProperty Name="TotalCost" ColumnName="TotalCost" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Service_Parts">
+            <EntityTypeMapping TypeName="user42_dbModel.Service_Parts">
+              <MappingFragment StoreEntitySet="Service_Parts">
+                <ScalarProperty Name="PartID" ColumnName="PartID" />
+                <ScalarProperty Name="PartName" ColumnName="PartName" />
+                <ScalarProperty Name="DeviceModel" ColumnName="DeviceModel" />
+                <ScalarProperty Name="Quantity" ColumnName="Quantity" />
+                <ScalarProperty Name="MinQuantity" ColumnName="MinQuantity" />
+                <ScalarProperty Name="Price" ColumnName="Price" />
+                <ScalarProperty Name="ManufacturerID" ColumnName="ManufacturerID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Service_PrimaryInspections">
+            <EntityTypeMapping TypeName="user42_dbModel.Service_PrimaryInspections">
+              <MappingFragment StoreEntitySet="Service_PrimaryInspections">
+                <ScalarProperty Name="PrimaryInspectionID" ColumnName="PrimaryInspectionID" />
+                <ScalarProperty Name="OrderID" ColumnName="OrderID" />
+                <ScalarProperty Name="Scratches" ColumnName="Scratches" />
+                <ScalarProperty Name="ClientProblem" ColumnName="ClientProblem" />
+                <ScalarProperty Name="InspectionDate" ColumnName="InspectionDate" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Service_Purchases">
+            <EntityTypeMapping TypeName="user42_dbModel.Service_Purchases">
+              <MappingFragment StoreEntitySet="Service_Purchases">
+                <ScalarProperty Name="PurchaseID" ColumnName="PurchaseID" />
+                <ScalarProperty Name="PartID" ColumnName="PartID" />
+                <ScalarProperty Name="Quantity" ColumnName="Quantity" />
+                <ScalarProperty Name="PurchaseDate" ColumnName="PurchaseDate" />
+                <ScalarProperty Name="Supplier" ColumnName="Supplier" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Service_Roles">
+            <EntityTypeMapping TypeName="user42_dbModel.Service_Roles">
+              <MappingFragment StoreEntitySet="Service_Roles">
+                <ScalarProperty Name="RoleID" ColumnName="RoleID" />
+                <ScalarProperty Name="RoleName" ColumnName="RoleName" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Service_SecondaryInspections">
+            <EntityTypeMapping TypeName="user42_dbModel.Service_SecondaryInspections">
+              <MappingFragment StoreEntitySet="Service_SecondaryInspections">
+                <ScalarProperty Name="SecondaryInspectionID" ColumnName="SecondaryInspectionID" />
+                <ScalarProperty Name="OrderID" ColumnName="OrderID" />
+                <ScalarProperty Name="EngineerID" ColumnName="EngineerID" />
+                <ScalarProperty Name="FoundDefects" ColumnName="FoundDefects" />
+                <ScalarProperty Name="RequiredParts" ColumnName="RequiredParts" />
+                <ScalarProperty Name="Conclusion" ColumnName="Conclusion" />
+                <ScalarProperty Name="InspectionDate" ColumnName="InspectionDate" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Service_Services">
+            <EntityTypeMapping TypeName="user42_dbModel.Service_Services">
+              <MappingFragment StoreEntitySet="Service_Services">
+                <ScalarProperty Name="ServiceID" ColumnName="ServiceID" />
+                <ScalarProperty Name="ServiceName" ColumnName="ServiceName" />
+                <ScalarProperty Name="Price" ColumnName="Price" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Service_Specializations">
+            <EntityTypeMapping TypeName="user42_dbModel.Service_Specializations">
+              <MappingFragment StoreEntitySet="Service_Specializations">
+                <ScalarProperty Name="SpecializationID" ColumnName="SpecializationID" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Service_Users">
+            <EntityTypeMapping TypeName="user42_dbModel.Service_Users">
+              <MappingFragment StoreEntitySet="Service_Users">
+                <ScalarProperty Name="UserID" ColumnName="UserID" />
+                <ScalarProperty Name="FirstName" ColumnName="FirstName" />
+                <ScalarProperty Name="LastName" ColumnName="LastName" />
+                <ScalarProperty Name="Phone" ColumnName="Phone" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="Password" ColumnName="Password" />
+                <ScalarProperty Name="RoleID" ColumnName="RoleID" />
+                <ScalarProperty Name="SpecializationID" ColumnName="SpecializationID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Service_WorkSchedules">
+            <EntityTypeMapping TypeName="user42_dbModel.Service_WorkSchedules">
+              <MappingFragment StoreEntitySet="Service_WorkSchedules">
+                <ScalarProperty Name="ScheduleID" ColumnName="ScheduleID" />
+                <ScalarProperty Name="EngineerID" ColumnName="EngineerID" />
+                <ScalarProperty Name="WorkDate" ColumnName="WorkDate" />
+                <ScalarProperty Name="ShiftStart" ColumnName="ShiftStart" />
+                <ScalarProperty Name="ShiftEnd" ColumnName="ShiftEnd" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="Нет" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

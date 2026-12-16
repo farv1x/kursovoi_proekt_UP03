@@ -1,0 +1,49 @@
+﻿<Window x:Class="ServiceCenterApp.CreateOrderWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Новый заказ (Оператор)"
+        Height="640" Width="520"
+        Background="{StaticResource BgDark}"
+        WindowStartupLocation="CenterScreen">
+    <Grid Margin="24">
+        <StackPanel>
+            <TextBlock Text="Новый заказ"
+                       Foreground="{StaticResource Accent}"
+                       FontSize="22" FontWeight="Bold"
+                       Margin="0,0,0,12"/>
+
+            <TextBlock Text="ФИО клиента" Foreground="{StaticResource TextLight}"/>
+            <TextBox x:Name="txtClientName"/>
+
+            <TextBlock Text="Телефон клиента" Foreground="{StaticResource TextLight}" Margin="0,10,0,0"/>
+            <TextBox x:Name="txtClientPhone"/>
+
+            <TextBlock Text="Устройство" Foreground="{StaticResource TextLight}" Margin="0,10,0,0"/>
+            <ComboBox x:Name="cmbDevice" DisplayMemberPath="Model" Margin="0,4"/>
+
+            <TextBlock Text="Описание проблемы" Foreground="{StaticResource TextLight}" Margin="0,10,0,0"/>
+            <TextBox x:Name="txtProblem" Height="60" TextWrapping="Wrap"/>
+
+            <TextBlock Text="Потёртости / дефекты первичного осмотра" Foreground="{StaticResource TextLight}" Margin="0,10,0,0"/>
+            <TextBox x:Name="txtScratches" Height="50" TextWrapping="Wrap"/>
+
+            <Grid Margin="0,10,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0" Margin="0,0,8,0">
+                    <TextBlock Text="Срок выполнения" Foreground="{StaticResource TextLight}"/>
+                    <DatePicker x:Name="dpDeadline" Margin="0,4"/>
+                </StackPanel>
+                <StackPanel Grid.Column="1">
+                    <TextBlock Text="Стоимость осмотра, руб." Foreground="{StaticResource TextLight}"/>
+                    <TextBox x:Name="txtInspectionCost" Text="500"/>
+                </StackPanel>
+            </Grid>
+
+            <Button Content="Создать заказ" Margin="0,20,0,0" Click="BtnCreate_Click"/>
+            <TextBlock x:Name="lblMsg" Foreground="#F87171" HorizontalAlignment="Center" Margin="0,8,0,0"/>
+        </StackPanel>
+    </Grid>
+</Window>
